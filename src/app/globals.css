@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0C0D0E;
+  --foreground: #EDEDEF;
+  --card: #141517;
+  --card-hover: #1A1B1D;
+  --surface: #101112;
+  --border-custom: rgba(255, 255, 255, 0.06);
+  --primary-accent: #2563EB;
+  --secondary-accent: #10B981;
+  --text-secondary: #7E8085;
+}
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-hover: var(--card-hover);
+  --color-surface: var(--surface);
+  --color-border-custom: var(--border-custom);
+  --color-primary-accent: var(--primary-accent);
+  --color-secondary-accent: var(--secondary-accent);
+  --color-text-secondary: var(--text-secondary);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Premium Handcrafted Flat Utility Classes */
+.flat-card {
+  background-color: var(--card);
+  border: 1px solid var(--border-custom);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.flat-card:hover {
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transform: translateY(-1px);
+}
+
+.flat-nav {
+  background: rgba(12, 13, 14, 0.85);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-custom);
+}
+
+/* Restrained Micro-animations for details */
+.hover-lift {
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-1px);
+}
+
+/* Simple Custom scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.bg-dot-pattern {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
