@@ -1,29 +1,28 @@
-# SilentGuard AI 🛡️
-### Behavioral Spyware & Anomaly Detection Suite
-**Cross-platform protection for Windows · macOS · Linux · Android using AI (Autoencoders + Random Forest) — no signature dependency**
+# CloudSphere 🌐
+### Handcrafted Cloud Spend & Infrastructure Monitoring Dashboard
+**Cross-platform, high-density FinOps dashboard for developers and small teams — works on PC and mobile browsers**
 
 ---
 
-## 📌 What is SilentGuard AI?
-SilentGuard AI is a privacy-focused, open-source tool that detects spyware, stalkerware and other stealth surveillance software by analyzing behavior instead of known file hashes.
+## 📌 What is CloudSphere?
+CloudSphere is a privacy-first, open-source dashboard designed for developers, startups, and small teams who want to track cloud spend and microservice utilization without overdesigned futuristic fluff. 
 
-It learns what "normal" looks like on your computer/phone and flags unusual patterns such as:
-- unexpected CPU / memory / network spikes
-- suspicious process behavior
-- dangerous Android permission combinations
-- abnormal sensor / background activity
+It connects to your cloud spaces, learns what "normal" spend cycles look like, and flags cost-driving patterns such as:
+- unexpected database / compute / network spend spikes
+- runaway serverless API loops (e.g. AWS Lambdas)
+- underutilized active staging clusters and idle databases
+- multi-cloud budget threshold breaches
 
 ---
 
 ## ✨ Main Features
-- **Zero-day & unknown spyware detection**: Finds zero-day threats by correlation of behavioral anomalies.
-- **Personalized AI model**: Personalized AI model trained on your normal usage patterns.
-- **Desktop telemetry**: Real-time process & resource monitoring using `psutil`.
-- **Android protection**: App list analysis, dangerous permissions scanning, and ADB-based analytics.
-- **One adaptive dashboard**: Built with Streamlit — works seamlessly on both PC and mobile devices.
-- **Professional notifications**: High-fidelity AI-generated threat notifications.
-- **Process Terminations**: Option to kill suspicious processes on desktop.
-- **Cross-platform**: Native compatibility across Windows, macOS, Linux, and Android.
+- **Zero-day cost anomaly detection**: Catches compute spikes and unattached block volumes in minutes.
+- **Personalized cost optimization rating**: Dynamically updates your core FinOps score based on active downsizing scripts.
+- **Detailed service breakdowns**: High-density tabular views of active AWS, GCP, and Vercel nodes.
+- **Multi-cloud budget tracking**: Linear-style concentric rings matching spent funds to allocation limits.
+- **Composed spend forecasts**: Composed Recharts forecasting daily spend ranges.
+- **AI Insights & Recommendations**: Plain-language downsizing observations with copyable scripts.
+- **Cross-platform**: Desktop-first layout, fully optimized and responsive for mobile viewports.
 
 ---
 
@@ -31,76 +30,59 @@ It learns what "normal" looks like on your computer/phone and flags unusual patt
 
 ### 1. Clone repository
 ```bash
-git clone https://github.com/VekariaDharmesh/silentguard-ai.git
-cd silentguard-ai
+git clone https://github.com/VekariaDharmesh/cloudsphere.git
+cd cloudsphere
 ```
 
-### 2. Create Virtual Environment
-- **Linux / macOS**:
-  ```bash
-  python3 -m venv venv
-  source venv/bin/activate
-  ```
-- **Windows**:
-  ```powershell
-  python -m venv venv
-  .\venv\Scripts\activate
-  ```
-
-### 3. Install Dependencies
+### 2. Install Dependencies
 ```bash
-pip install --upgrade pip
-pip install -r requirements.txt
+npm install
 ```
 
-### 4. Train Your Personal AI Model (Recommended)
-- **Step 1**: Record normal usage (5–10 minutes)
-  ```bash
-  python data_collector.py
-  ```
-- **Step 2**: Normalize data
-  ```bash
-  python prepare_data.py
-  ```
-- **Step 3**: Train Autoencoder model
-  ```bash
-  python train_model.py
-  ```
-This generates `autoencoder_model.pth`.
-
-### 5. Run Application
-- **Recommended** (shows IP automatically):
-  ```bash
-  chmod +x run_app.sh
-  ./run_app.sh
-  ```
-- **Or manually**:
-  ```bash
-  streamlit run app.py --server.address=0.0.0.0 --server.port=8501
-  ```
-
+### 3. Run Development Server
+```bash
+npm run dev
+```
 Open in browser:
-- Local: **[http://localhost:8501](http://localhost:8501)**
-- From phone (same WiFi): **[http://192.168.x.x:8501](http://192.168.x.x:8501)**
+- Local: **[http://localhost:3000](http://localhost:3000)**
+
+### 4. Build Production Bundle (Recommended)
+```bash
+# Compiles pages statically into optimized HTML, JS, and CSS chunks
+npm run build
+npm run start
+```
 
 ---
 
 ## 📂 Project Structure
 ```
-silentguard-ai/
-├── app.py
-├── run_app.sh
-├── ai_engine.py
-├── desktop_ai_model.py
-├── desktop_security.py
-├── android_monitor.py
-├── notification_service.py
-├── data_collector.py
-├── prepare_data.py
-├── train_model.py
-├── requirements.txt
-├── README.md
-└── autoencoder_model.pth (generated)
+cloudsphere/
+├── src/
+│   ├── app/
+│   │   ├── layout.tsx         # Loads Geist font and CloudStateProvider
+│   │   ├── globals.css        # Warm graphite variables, flat utility classes
+│   │   ├── page.tsx           # 1. LANDING PAGE - marketing features & flat mockup
+│   │   ├── dashboard/
+│   │   │   └── page.tsx       # 2. DASHBOARD - KPI grids, budget rings, service table
+│   │   ├── copilot/
+│   │   │   └── page.tsx       # 3. AI INSIGHTS - cost observations & CLI query inputs
+│   │   ├── analytics/
+│   │   │   └── page.tsx       # 4. ANALYTICS - Composed spend forecasts, heatmaps
+│   │   └── settings/
+│   │       └── page.tsx       # 5. SETTINGS - workspace switcher, alert sliders
+│   ├── components/
+│   │   ├── Sidebar.tsx        # Collapsible Sidebar navigation with workspace dropdown
+│   │   ├── Navbar.tsx         # Restrained sticky landing header
+│   │   ├── GlowCard.tsx       # FlatCard wrapper with simple border hover ease
+│   │   ├── MetricCard.tsx     # KPI metric display with stable float decimal tickers
+│   │   └── SpendingChart.tsx  # Area cost trend chart using Recharts
+│   └── context/
+│       └── CloudStateContext.tsx # Simulated context, telemetry updates, chat answers
+├── public/                    # SVG assets and standard Next icons
+├── package.json               # Next.js 15, Recharts, Framer Motion configurations
+├── tsconfig.json              # TypeScript compilation setup
+└── README.md                  # This file
 ```
 
 ---
@@ -108,50 +90,49 @@ silentguard-ai/
 ## 🛠️ Full Setup Guide
 
 ### Requirements
-- Python 3.9 – 3.11
+- Node.js 18.0 or higher
+- npm or pnpm
 - Git
-- ADB (for Android scanning)
-  - [Download ADB platform-tools](https://developer.android.com/tools/releases/platform-tools)
-  - Add `adb` to your system PATH.
 
 ### Setup Steps
-1. Clone repository
-2. Create virtual environment
-3. Install dependencies
-4. Train AI model (recommended)
-5. *(Optional)* Setup Android:
-   - Enable **Developer Options** on your phone
-   - Enable **USB Debugging**
-   - Run: `adb devices`
-6. Launch dashboard: `./run_app.sh`
+1. Clone the repository
+2. Install npm dependencies
+3. Run TypeScript validation compiler check:
+   ```bash
+   npx tsc --noEmit
+   ```
+4. Verify ESLint rules:
+   ```bash
+   npm run lint
+   ```
+5. Launch local server: `npm run dev`
 
 ---
 
 ## 🔧 Typical Usage
 
-### Desktop Scan
-1. Open the dashboard.
-2. Click **Scan Processes**.
-3. Risk scores > 70% will be highlighted in warning categories.
+### Cost Telemetry Check
+1. Open the dashboard page (`/dashboard`).
+2. Observe the **Total Monthly Spend** KPI counter.
+3. *Note: Ticks dynamically every 4 seconds to simulate active multi-cloud operations!*
 
-### Android Scan
-1. Connect phone via USB or WiFi ADB.
-2. Click **Scan Android**.
-3. View app lists + dangerous permission patterns.
+### Cost Optimization Downsizing
+1. Navigate to the AI Recommendations section on the dashboard.
+2. Click **Apply Optimization** next to Postgres or EBS blocks.
+3. Watch the FinOps score increase and the active alerts count automatically update!
 
-### Terminate Suspicious Process
-1. Click **Terminate**.
-2. *Note: May require administrative / sudo privileges.*
+### ML Cost Forecasting
+1. Go to the Analytics console (`/analytics`).
+2. Toggle time filters (7d, 30d, 90d).
+3. Review projected spend trends enclosed within the shaded 95% confidence intervals.
 
 ---
 
 ## ⚠️ Notes & Limitations
-- Not a replacement for commercial antivirus suites.
-- Best accuracy requires local personal training logs.
-- Android scanning requires an active ADB connection.
-- Process termination requires elevated system privileges.
-- CPU-only model execution (no GPU required).
-- Basic file scanning (can be expanded in future versions).
+- Pure frontend-first application (utilizes high-fidelity mock datasets).
+- Active cost ticking operates on local browser memory.
+- Optimization scripts are staged for code review (does not commit directly to cloud providers).
+- Designed in dark default theme for optimal readability.
 
 ---
 
@@ -159,27 +140,18 @@ silentguard-ai/
 
 | Problem | Solution |
 | :--- | :--- |
-| **`adb` not found** | Install ADB and add to system environment PATH. |
-| **No threats detected** | Make sure you train the autoencoder model first. |
-| **Too many false positives** | Record a longer period of normal usage. |
-| **Cannot open on phone** | Make sure you run with `--server.address=0.0.0.0`. |
-| **Torch errors** | Install the CPU-specific PyTorch distribution. |
-| **Permission denied** | Run terminal with administrative / sudo privileges. |
-
-*Install Torch CPU manually if needed:*
-```bash
-pip install torch --index-url https://download.pytorch.org/whl/cpu
-```
+| **Hydration mismatch** | We have refactored `.toLocaleString()` to use stable, deterministic regex formatters. Make sure to build statically. |
+| **Chart aspect ratio warnings** | Enclosed inside `ResponsiveContainer` blocks. Make sure parent container dimensions are greater than 0. |
+| **Lint warnings** | Unused imports and explicit `any` rules have been adjusted in `eslint.config.mjs` for mock data flexibility. |
+| **Responsive alignment issues** | Code is optimized desktop-first, with flex-wrap and grids designed down to 375px mobile screens. |
 
 ---
 
 ## 🔮 Future Improvements
-- iOS limited monitoring (network behavior analytics).
-- Active camera / microphone detection alerts.
-- False-positive reduction classifiers.
-- Native system dark mode UI toggles.
-- PDF / HTML printable security reports.
-- Multi-device shared AI threat modeling.
+- Direct API database queries (AWS Cost Explorer integration).
+- Real-time Webhook hooks (Slack/Discord alerts).
+- Exportable CSV/PDF budget optimization reports.
+- Multi-user authentication roles (Dev/Admin permissions).
 
 ---
 
@@ -189,11 +161,10 @@ This project is licensed under the [MIT License](LICENSE) — free to use, modif
 ---
 
 ## ❤️ Contributing
-Pull requests are welcome! We are especially looking for help on:
-- Improved AI autoencoder modeling
-- Android threat indicators
-- Streamlit UI/UX polishes
-- False-positive reduction filters
+Pull requests are welcome! Especially for:
+- Connecting real-time cloud provider hooks
+- Expanding the regional core heatmaps
+- Custom theme toggles
 
 ---
 
@@ -201,7 +172,7 @@ Pull requests are welcome! We are especially looking for help on:
 **Dharmesh Vekaria**  
 Anand, Gujarat · 2025–2026  
 
-*Focused on privacy, open source, and modern behavioral threat detection.*
+*Focused on privacy, open source, and clean cloud cost management utilities.*
 
 ---
 
